@@ -1,6 +1,6 @@
 # mcfunction-links
 
-[**v0.1.0 source ZIP**](https://github.com/mertobabapiro/mcfunction-links/archive/refs/tags/v0.1.0.zip) · [Examples](#see-the-typo) · [Diagnostics](#diagnostic-reference) · [Node API](#use-from-another-node-project) · [Contributing](CONTRIBUTING.md)
+[**v0.1.0 source ZIP**](https://github.com/nemrdev/mcfunction-links/archive/refs/tags/v0.1.0.zip) · [Examples](#see-the-typo) · [Diagnostics](#diagnostic-reference) · [Node API](#use-from-another-node-project) · [Contributing](CONTRIBUTING.md)
 
 [English](README.md) · [Türkçe](README.tr.md) · [MIT](LICENSE)
 
