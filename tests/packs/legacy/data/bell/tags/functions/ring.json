@@ -1,0 +1,7 @@
+{
+  "values": [
+    {"id":"bell:loop","required":true},
+    {"id":"#bell:optional","required":false},
+    {"id":"bell:absent","required":false}
+  ]
+}

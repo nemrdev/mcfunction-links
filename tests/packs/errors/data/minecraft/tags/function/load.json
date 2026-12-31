@@ -1,0 +1,6 @@
+{
+  "values": [
+    "bell:load", null, {"id":"bell:test", "required": "no"},
+    {"id":"bell:start"}, "#bell:absent", true
+  ]
+}

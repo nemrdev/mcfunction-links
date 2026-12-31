@@ -1,0 +1,1 @@
+function bell:new
