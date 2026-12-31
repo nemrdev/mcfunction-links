@@ -1,5 +1,7 @@
 # mcfunction-links
 
+[**v0.1.0 source ZIP**](https://github.com/mertobabapiro/mcfunction-links/archive/refs/tags/v0.1.0.zip) · [Examples](#see-the-typo) · [Diagnostics](#diagnostic-reference) · [Node API](#use-from-another-node-project) · [Contributing](CONTRIBUTING.md)
+
 [English](README.md) · [Türkçe](README.tr.md) · [MIT](LICENSE)
 
 Catch broken function calls in a Minecraft Java data pack before you reload it. Get the file, line, a possible spelling correction and the chain of calls from a load or tick tag. Works offline with Node.js 22 or newer. No package install or Minecraft server needed.
@@ -49,6 +51,31 @@ node cli.js "./my pack" --trace "#minecraft:tick"
 | `--json` | Writes the report to standard output. Paths inside the report are relative to the pack. Review names and paths before sharing. |
 
 A completed check returns **0** when there are no findings and **2** when there are findings. A usage error, an unreadable pack or a limit violation returns **1** with a message on standard error. A check without `--json` prints a short text report.
+
+## How paths map to IDs
+
+```text
+my-pack/
+  data/
+    minecraft/tags/function/load.json   #minecraft:load
+    beacon/function/boot.mcfunction     beacon:boot
+    beacon/function/lights/start.mcfunction
+                                         beacon:lights/start
+```
+
+For example, a load tag containing `{"values":["beacon:boot"]}` starts the chain. A scheduled call in `boot.mcfunction` links to `beacon:lights/start`. In a legacy pack both directory names end in `functions`. A namespace is part of the ID even if both files live in the same folder.
+
+## Diagnostic reference
+
+| Code | Next step |
+| --- | --- |
+| `missing-function` | Match the namespace and path to a local `.mcfunction` file. Check for a stale name after a move. |
+| `missing-tag` | Look for a JSON file under the function tags directory. A leading `#` selects a tag. |
+| `invalid-json` | Check the tag for a missing quote, trailing comma or comment. |
+| `invalid-values` / `invalid-entry` | Supply a `values` array of strings or objects with a string `id` and optional boolean `required`. |
+| `invalid-id` / `invalid-path` | Check capitalization, path components and the target after the command. |
+
+For automation, read `problemCount` before inspecting `problems`. Each detail includes a pack-relative file and a code. Command diagnostics can include a line, tag entries a JSON pointer. A missing link may include a suggestion and a chain in `via`. The tool never applies a suggestion automatically.
 
 ## What is checked
 
